@@ -188,7 +188,7 @@ documents and developers who want to build their own RAG pipeline.
 
 <img src="https://raw.githubusercontent.com/Cinnamon/kotaemon/main/docs/images/pdf-viewer-setup.png" alt="pdf-setup" width="300">
 
-4. Start the web server:
+4. Start the web server (development mode):
 
    ```shell
    python app.py
@@ -199,7 +199,35 @@ documents and developers who want to build their own RAG pipeline.
 
    ![Chat tab](https://raw.githubusercontent.com/Cinnamon/kotaemon/main/docs/images/chat-tab.png)
 
-5. Check the `Resources` tab and `LLMs and Embeddings` and ensure that your `api_key` value is set correctly from your `.env` file. If it is not set, you can set it there.
+5. For production deployment, run the ASGI app with Uvicorn:
+
+   ```shell
+   python -m uvicorn ui_server:app --host 0.0.0.0 --port 7860 --workers 2
+   ```
+
+   Optional environment variables:
+
+   - `KH_UI_PATH` (default: `/`) to mount UI under a subpath (for example `/app`).
+   - `GRADIO_TEMP_DIR` to control temporary file storage.
+
+6. Check the `Resources` tab and `LLMs and Embeddings` and ensure that your `api_key` value is set correctly from your `.env` file. If it is not set, you can set it there.
+
+### Run with Docker Compose
+
+1. Ensure you have a `.env` file in the repo root (you can copy from `.env.example`).
+2. Build and run the app:
+
+   ```shell
+   docker compose up --build
+   ```
+
+3. Open `http://localhost:7860`.
+
+Optional: enable local Ollama via profile:
+
+```shell
+docker compose --profile local-llm up --build
+```
 
 ### Setup GraphRAG
 
