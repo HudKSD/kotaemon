@@ -180,7 +180,7 @@ documents and developers who want to build their own RAG pipeline.
    pip install -e "libs/ktem"
    ```
 
-2. Create a `.env` file in the root of this project. Use `.env.example` as a template
+2. Create a `.env` file in the root of this project. Use `.env.example` or `.env.sample` as a template
 
    The `.env` file is there to serve use cases where users want to pre-config the models before starting up the app (e.g. deploy the app on HF hub). The file will only be used to populate the db once upon the first run, it will no longer be used in consequent runs.
 
@@ -214,7 +214,7 @@ documents and developers who want to build their own RAG pipeline.
 
 ### Run with Docker Compose
 
-1. Ensure you have a `.env` file in the repo root (you can copy from `.env.example`).
+1. Ensure you have a `.env` file in the repo root (you can copy from `.env.sample` (recommended) or `.env.example`).
 2. Build and run the app:
 
    ```shell
