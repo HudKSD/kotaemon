@@ -1,0 +1,37 @@
+services:
+  kotaemon:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: lite
+    image: kotaemon:lite
+    container_name: kotaemon
+    restart: unless-stopped
+    command: >-
+      bash -lc '.venv/bin/uvicorn ui_server:app --host 0.0.0.0 --port 7860'
+    ports:
+      - "7860:7860"
+    environment:
+      GRADIO_SERVER_NAME: 0.0.0.0
+      GRADIO_SERVER_PORT: 7860
+      GR_FILE_ROOT_PATH: /app
+      KH_UI_PATH: /
+      KH_OLLAMA_URL: ${KH_OLLAMA_URL:-http://ollama:11434/v1/}
+    env_file:
+      - .env
+    volumes:
+      - kotaemon_data:/app/ktem_app_data
+      - ./libs/ktem/ktem/assets/prebuilt:/app/libs/ktem/ktem/assets/prebuilt:ro
+  ollama:
+    image: ollama/ollama:latest
+    container_name: kotaemon-ollama
+    restart: unless-stopped
+    profiles: ["local-llm"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+
+volumes:
+  kotaemon_data:
+  ollama_data:

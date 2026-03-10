@@ -456,3 +456,76 @@ div.markmap {
   display: grid;
   place-items: center;
 }
+
+
+/* Production neon theme */
+:root {
+  --bg0: #04080c;
+  --bg1: #06131a;
+  --text: #d6f7ff;
+  --cyan: #00f5ff;
+  --green: #77ffb0;
+  --violet: #b58bff;
+  --amber: #ffcc66;
+  --pink: #ff5a7a;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.46);
+  --panelA: rgba(7, 26, 34, 0.78);
+  --hlRed: rgba(255, 132, 132, 0.78);
+  --hlRed2: rgba(255, 132, 132, 0.3);
+  --hlGlow: rgba(255, 214, 97, 0.26);
+}
+
+html,
+body {
+  background:
+    radial-gradient(1100px 700px at 18% -18%, rgba(0, 245, 255, 0.10), transparent 60%),
+    radial-gradient(900px 600px at 112% 12%, rgba(181, 139, 255, 0.10), transparent 55%),
+    radial-gradient(900px 700px at 40% 110%, rgba(119, 255, 176, 0.06), transparent 55%),
+    linear-gradient(180deg, var(--bg0), var(--bg1));
+  color: var(--text);
+}
+
+.gradio-container {
+  max-width: 100% !important;
+  color: var(--text);
+}
+
+.block,
+.form,
+.panel,
+.gr-group,
+.gr-box,
+.message,
+.message-row {
+  border-radius: 14px !important;
+  box-shadow: var(--shadow);
+}
+
+button,
+.gr-button {
+  border: 1px solid rgba(0, 245, 255, 0.18) !important;
+  background: linear-gradient(180deg, rgba(0, 245, 255, 0.12), rgba(0, 245, 255, 0.04)) !important;
+  color: var(--text) !important;
+  border-radius: 999px !important;
+}
+
+button:hover,
+.gr-button:hover {
+  border-color: rgba(0, 245, 255, 0.34) !important;
+}
+
+button.selected,
+.gr-button-primary {
+  border-color: var(--hlRed) !important;
+  box-shadow: 0 0 0 1px var(--hlRed2), 0 0 24px var(--hlGlow) !important;
+}
+
+input,
+textarea,
+select {
+  border-radius: 12px !important;
+  border: 1px solid rgba(0, 245, 255, 0.14) !important;
+  background: rgba(7, 26, 34, 0.38) !important;
+  color: var(--text) !important;
+}
+
