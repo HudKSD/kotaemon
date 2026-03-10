@@ -221,6 +221,12 @@ documents and developers who want to build their own RAG pipeline.
    docker compose up --build
    ```
 
+   If your Docker Compose installation does not auto-detect config files, use:
+
+   ```shell
+   docker compose -f compose.yaml up --build
+   ```
+
 3. Open `http://localhost:7860`.
 
 Optional: enable local Ollama via profile:
